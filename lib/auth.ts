@@ -1,22 +1,18 @@
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { Pool } from "pg";
+import { sql } from "@/lib/db";
 
-// ─── Better Auth (admin authentication) ─────────────────────────────────────
+// ─── Better Auth (admin authentication) ────────────────────────────────────
 // Email + password auth backed by the same Neon Postgres database the rest of
-// the app uses. Sign-up is gated to a single allowed admin email, so there is
-// no open registration — only that address can ever create an account, and it
-// does so once to set its password.
+// the app uses. Registration is closed after the first account: the first
+// sign-up becomes the admin, and every later sign-up is rejected. No email
+// matching required, so the client and server can't drift out of sync.
 //
 // Required env:
 //   DATABASE_URL          Neon connection string (use the -pooler endpoint)
 //   BETTER_AUTH_SECRET    long random secret (openssl rand -base64 32)
-//   NEXT_PUBLIC_SITE_URL  e.g. https://pathwaysofhope.org.au
-//   ALLOWED_ADMIN_EMAIL   the only address allowed to register (defaults below)
-
-const ALLOWED_ADMIN_EMAIL = (
-  process.env.ALLOWED_ADMIN_EMAIL || "pathways_of_hope@outlook.com"
-).toLowerCase();
+//   NEXT_PUBLIC_SITE_URL  e.g. https://pathwaysofhope.org.au (optional on Vercel)
 
 // Resolve the site URL from explicit config first, then Vercel's own env vars.
 // If none are set we leave it undefined so Better Auth infers it from the
@@ -49,10 +45,12 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        // Reject any registration that isn't the approved admin address.
+        // Single-admin bootstrap: allow the very first account to be created,
+        // then close registration. Whoever sets it up first is the admin.
         before: async (user) => {
-          if (user.email.toLowerCase() !== ALLOWED_ADMIN_EMAIL) {
-            throw new Error("Registration is restricted to the charity administrator.");
+          const existing = (await sql`SELECT 1 FROM "user" LIMIT 1`) as unknown[];
+          if (existing.length > 0) {
+            throw new Error("An admin account already exists — sign in instead.");
           }
           return { data: user };
         },
