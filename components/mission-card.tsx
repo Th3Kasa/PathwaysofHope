@@ -29,7 +29,7 @@ export function MissionCard({
   const href = `/missions/${slug}`;
   const isLink = status === "active";
   return (
-    <article className="group rounded-2xl overflow-hidden bg-white shadow-sm border border-[#d6d3d1] hover:shadow-md transition-shadow">
+    <article className="group rounded-2xl overflow-hidden bg-card shadow-sm border border-border hover:shadow-md transition-shadow">
       <ConditionalLink href={href} enabled={isLink} className="block relative h-64 overflow-hidden">
         <Image
           src={imageSrc}
@@ -40,11 +40,11 @@ export function MissionCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         <div className="absolute bottom-4 left-4 flex gap-2">
-          <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-white/90 text-[#374151]">
+          <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-card/90 text-accent-foreground">
             {country}
           </span>
           {status === "active" && (
-            <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-[#6366f1] text-white">
+            <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-primary text-primary-foreground">
               {t({ en: "Active", ar: "نشطة" })}
             </span>
           )}
@@ -54,7 +54,7 @@ export function MissionCard({
         {isLink ? (
           <Link href={href}>
             <h2
-              className="text-xl font-semibold text-[#1e293b] mb-2 hover:text-[#6366f1] transition-colors"
+              className="text-xl font-semibold text-card-foreground mb-2 hover:text-primary transition-colors"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               {title}
@@ -62,26 +62,26 @@ export function MissionCard({
           </Link>
         ) : (
           <h2
-            className="text-xl font-semibold text-[#1e293b] mb-2"
+            className="text-xl font-semibold text-card-foreground mb-2"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             {title}
           </h2>
         )}
-        <p className="text-sm text-[#6b7280] leading-relaxed mb-4">{summary}</p>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-4">{summary}</p>
         <div className="flex items-center justify-between">
-          <span className="text-xs text-[#6b7280]">
+          <span className="text-xs text-muted-foreground">
             {t({ en: `${childCount} children`, ar: `${childCount} طفلاً` })}
           </span>
           {isLink ? (
             <Link
               href={href}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-[#6366f1] hover:text-[#4f46e5] transition-colors"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
             >
               {t({ en: "Read the story →", ar: "اقرأ القصة ←" })}
             </Link>
           ) : (
-            <span className="text-xs text-[#6b7280] italic">
+            <span className="text-xs text-muted-foreground italic">
               {t({ en: "Coming soon", ar: "قريبًا" })}
             </span>
           )}

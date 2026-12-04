@@ -198,16 +198,16 @@ export default function HomeClient() {
             sizes="100vw"
           />
           {/* Top-to-bottom gradient so nav text is always readable */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1e293b]/70 via-[#1e293b]/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-foreground/70 via-foreground/20 to-transparent" />
           {/* Bottom-to-top gradient for hero text */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1e293b]/90 via-[#1e293b]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/90 via-foreground/40 to-transparent" />
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 pt-24 sm:pb-24 sm:pt-32 w-full">
           <motion.div initial="hidden" animate="show" variants={stagger}>
             <motion.p
               variants={fadeUp}
-              className="text-[#d6d3d1] text-xs font-bold uppercase tracking-[0.25em] mb-4 sm:mb-5 drop-shadow"
+              className="text-accent-foreground text-xs font-bold uppercase tracking-[0.25em] mb-4 sm:mb-5 drop-shadow"
             >
               {t({ en: "Compassion · Partnership · Dignity", ar: "تعاطف · شراكة · كرامة" })}
             </motion.p>
@@ -221,7 +221,7 @@ export default function HomeClient() {
                 ar: "نحوّل الحياة بالتعاطف والشراكة والكرامة.",
               })}
             </motion.h1>
-            <motion.p variants={fadeUp} className="text-base sm:text-xl text-[#C4AE9A] max-w-xl mb-8 sm:mb-10 leading-relaxed">
+            <motion.p variants={fadeUp} className="text-base sm:text-xl text-gold-muted max-w-xl mb-8 sm:mb-10 leading-relaxed">
               {t({
                 en: "Pathways of Hope partners with trusted local leaders to bring safety, education, and sustainable futures to vulnerable children — beginning in Kapoeta, South Sudan.",
                 ar: "تشارك دروب الأمل قادةً محليين موثوقين لتوفير الأمان والتعليم ومستقبلٍ مستدام للأطفال المستضعفين — بدءًا من كاپويتا في جنوب السودان.",
@@ -230,7 +230,7 @@ export default function HomeClient() {
             <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <Link
                 href="/missions/kapoeta"
-                className="inline-flex items-center gap-2 justify-center px-7 py-4 text-base font-semibold rounded-full bg-[#6366f1] text-white hover:bg-[#4f46e5] transition-colors duration-200"
+                className="inline-flex items-center gap-2 justify-center px-7 py-4 text-base font-semibold rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200"
               >
                 {t({ en: "See the mission", ar: "شاهد المهمّة" })} <ArrowRight size={16} />
               </Link>
@@ -243,7 +243,7 @@ export default function HomeClient() {
       </section>
 
       {/* Stats bar — warm dark, directly below hero, intentional */}
-      <section className="bg-[#1e293b] py-8 sm:py-14 px-4">
+      <section className="bg-foreground py-8 sm:py-14 px-4">
         <div className="max-w-6xl mx-auto">
           <motion.div
             className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 text-center"
@@ -255,12 +255,12 @@ export default function HomeClient() {
             {STATS.map(({ value, prefix, suffix, label }) => (
               <motion.div key={label.en} variants={fadeUp}>
                 <div
-                  className="text-2xl sm:text-4xl font-light mb-1 sm:mb-2 tabular-nums"
-                  style={{ fontFamily: "var(--font-serif)", color: "#C9952A" }}
+                  className="text-2xl sm:text-4xl font-light mb-1 sm:mb-2 tabular-nums text-gold"
+                  style={{ fontFamily: "var(--font-serif)" }}
                 >
                   <AnimatedCounter value={value} prefix={prefix ?? ""} suffix={suffix} />
                 </div>
-                <div className="text-xs text-[#9A8578] uppercase tracking-wider leading-snug">{t(label)}</div>
+                <div className="text-xs text-gold-muted-dark uppercase tracking-wider leading-snug">{t(label)}</div>
               </motion.div>
             ))}
           </motion.div>
@@ -268,7 +268,7 @@ export default function HomeClient() {
       </section>
 
       {/* What We Do */}
-      <section className="py-14 sm:py-24 px-4 bg-[#e7e5e4]">
+      <section className="py-14 sm:py-24 px-4 bg-muted">
         <div className="max-w-6xl mx-auto">
           <motion.div
             className="mb-10 sm:mb-16"
@@ -277,11 +277,11 @@ export default function HomeClient() {
             viewport={{ once: true, amount: 0.3 }}
             variants={fadeUp}
           >
-            <p className="text-[#6366f1] text-xs font-semibold uppercase tracking-widest mb-3 sm:mb-4">
+            <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-3 sm:mb-4">
               {t({ en: "Our approach", ar: "نهجنا" })}
             </p>
             <h2
-              className="text-2xl sm:text-4xl font-light text-[#1e293b] max-w-2xl"
+              className="text-2xl sm:text-4xl font-light text-foreground max-w-2xl"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               {t({ en: "Not aid from a distance. Partnership from within.", ar: "ليست مساعدةً من بعيد، بل شراكةٌ من الداخل." })}
@@ -300,26 +300,26 @@ export default function HomeClient() {
                 key={title.en}
                 variants={fadeUp}
                 whileHover={{ y: -5, transition: { duration: 0.2 } }}
-                className="bg-white rounded-2xl p-5 sm:p-8 border border-[#d6d3d1] shadow-sm hover:shadow-md transition-shadow"
+                className="bg-card rounded-2xl p-5 sm:p-8 border border-border shadow-sm hover:shadow-md transition-shadow"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#6366f1]/10 flex items-center justify-center mb-5">
-                  <Icon size={20} className="text-[#6366f1]" strokeWidth={1.75} />
+                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
+                  <Icon size={20} className="text-primary" strokeWidth={1.75} />
                 </div>
                 <h3
-                  className="text-xl font-semibold text-[#1e293b] mb-3"
+                  className="text-xl font-semibold text-foreground mb-3"
                   style={{ fontFamily: "var(--font-serif)" }}
                 >
                   {t(title)}
                 </h3>
-                <p className="text-[#6b7280] leading-relaxed text-sm">{t(body)}</p>
+                <p className="text-muted-foreground leading-relaxed text-sm">{t(body)}</p>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Pull quote — terracotta accent band */}
-      <section className="bg-[#6366f1] py-10 sm:py-16 px-4">
+      {/* Pull quote — primary accent band */}
+      <section className="bg-primary py-10 sm:py-16 px-4">
         <motion.div
           className="max-w-3xl mx-auto text-center"
           initial="hidden"
@@ -336,14 +336,14 @@ export default function HomeClient() {
               ar: "«ما بدأ جهدًا لمساعدة أطفالٍ يعيشون في الشوارع — بثيابٍ ممزّقة، يأكلون من صناديق القمامة — صار مركزًا مزدهرًا للأمل.»",
             })}
           </blockquote>
-          <cite className="block mt-6 text-[#d6d3d1] text-sm not-italic tracking-wide">
+          <cite className="block mt-6 text-secondary-foreground text-sm not-italic tracking-wide">
             {t({ en: "— Vision of Hope, Kapoeta", ar: "— رؤية الأمل، كاپويتا" })}
           </cite>
         </motion.div>
       </section>
 
       {/* Our Missions */}
-      <section className="py-14 sm:py-24 px-4 bg-[#e7e5e4]">
+      <section className="py-14 sm:py-24 px-4 bg-muted">
         <div className="max-w-6xl mx-auto">
           <motion.div
             className="mb-8 sm:mb-12"
@@ -352,11 +352,11 @@ export default function HomeClient() {
             viewport={{ once: true, amount: 0.3 }}
             variants={fadeUp}
           >
-            <p className="text-[#6366f1] text-xs font-semibold uppercase tracking-widest mb-3 sm:mb-4">
+            <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-3 sm:mb-4">
               {t({ en: "Where we work", ar: "أين نعمل" })}
             </p>
             <h2
-              className="text-2xl sm:text-4xl font-light text-[#1e293b]"
+              className="text-2xl sm:text-4xl font-light text-foreground"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               {t({ en: "Our missions", ar: "مهامّنا" })}
@@ -386,7 +386,7 @@ export default function HomeClient() {
           </motion.div>
 
           <motion.p
-            className="text-[#6b7280] text-sm italic mt-10"
+            className="text-muted-foreground text-sm italic mt-10"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
@@ -401,7 +401,7 @@ export default function HomeClient() {
       </section>
 
       {/* Photo strip — 7 images telling the arc: before → building → home → beds → school */}
-      <section className="overflow-hidden bg-[#1e293b]">
+      <section className="overflow-hidden bg-foreground">
         <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-7 h-56 sm:h-72">
           {PHOTOS.map((image, i) => (
             <motion.div
@@ -420,7 +420,7 @@ export default function HomeClient() {
                 sizes="(max-width: 640px) 50vw, 20vw"
               />
               {/* Caption on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1e293b]/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
+              <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
                 <p className="text-white text-xs font-medium leading-tight">{cap(image.imageKey, t(image.caption))}</p>
               </div>
             </motion.div>
@@ -429,7 +429,7 @@ export default function HomeClient() {
       </section>
 
       {/* How It Works — warm cream, no more jarring dark break */}
-      <section className="py-14 sm:py-24 px-4 bg-[#f5f5f4]">
+      <section className="py-14 sm:py-24 px-4 bg-card">
         <div className="max-w-6xl mx-auto">
           <motion.div
             className="text-center mb-10 sm:mb-16"
@@ -438,11 +438,11 @@ export default function HomeClient() {
             viewport={{ once: true, amount: 0.3 }}
             variants={fadeUp}
           >
-            <p className="text-[#6366f1] text-xs font-semibold uppercase tracking-widest mb-3 sm:mb-4">
+            <p className="text-primary text-xs font-semibold uppercase tracking-widest mb-3 sm:mb-4">
               {t({ en: "Our process", ar: "آليّة عملنا" })}
             </p>
             <h2
-              className="text-2xl sm:text-4xl font-light text-[#1e293b]"
+              className="text-2xl sm:text-4xl font-light text-foreground"
               style={{ fontFamily: "var(--font-serif)" }}
             >
               {t({ en: "How it works", ar: "كيف نعمل" })}
@@ -459,19 +459,19 @@ export default function HomeClient() {
             {STEPS.map(({ icon: Icon, step, title, body }) => (
               <motion.div key={step} variants={fadeLeft} className="flex gap-6">
                 <div className="flex-shrink-0 pt-1">
-                  <div className="w-12 h-12 rounded-xl bg-[#6366f1]/10 flex items-center justify-center">
-                    <Icon size={20} className="text-[#6366f1]" strokeWidth={1.75} />
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Icon size={20} className="text-primary" strokeWidth={1.75} />
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-[#C9952A] uppercase tracking-widest mb-1">{step}</p>
+                  <p className="text-xs font-semibold text-gold uppercase tracking-widest mb-1">{step}</p>
                   <h3
-                    className="text-xl font-semibold text-[#1e293b] mb-2"
+                    className="text-xl font-semibold text-foreground mb-2"
                     style={{ fontFamily: "var(--font-serif)" }}
                   >
                     {t(title)}
                   </h3>
-                  <p className="text-[#6b7280] text-sm leading-relaxed">{t(body)}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{t(body)}</p>
                 </div>
               </motion.div>
             ))}
@@ -483,7 +483,7 @@ export default function HomeClient() {
       <TrustStrip />
 
       {/* Final CTA */}
-      <section className="py-16 sm:py-28 px-4 bg-[#e7e5e4] text-center">
+      <section className="py-16 sm:py-28 px-4 bg-muted text-center">
         <motion.div
           className="max-w-2xl mx-auto"
           initial="hidden"
@@ -493,12 +493,12 @@ export default function HomeClient() {
         >
           <motion.h2
             variants={fadeUp}
-            className="text-2xl sm:text-4xl font-light text-[#1e293b] mb-4 sm:mb-6"
+            className="text-2xl sm:text-4xl font-light text-foreground mb-4 sm:mb-6"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             {t({ en: "Walk this path with us.", ar: "اسلك هذا الدرب معنا." })}
           </motion.h2>
-          <motion.p variants={fadeUp} className="text-[#6b7280] text-base sm:text-lg mb-8 sm:mb-10 leading-relaxed">
+          <motion.p variants={fadeUp} className="text-muted-foreground text-base sm:text-lg mb-8 sm:mb-10 leading-relaxed">
             {t({
               en: "Whether you give once, give monthly, or sponsor a child — you become part of a story that started in Kapoeta and will not stop there.",
               ar: "سواء تبرّعت مرة واحدة، أو شهريًا، أو كفلت طفلًا — تصبح جزءًا من قصةٍ بدأت في كاپويتا ولن تتوقّف عندها.",
@@ -510,7 +510,7 @@ export default function HomeClient() {
             </DonateButton>
             <Link
               href="/missions/kapoeta"
-              className="inline-flex items-center gap-2 justify-center px-7 py-4 text-base font-semibold rounded-full border-2 border-[#6366f1] text-[#6366f1] hover:bg-[#6366f1] hover:text-white transition-colors duration-200"
+              className="inline-flex items-center gap-2 justify-center px-7 py-4 text-base font-semibold rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors duration-200"
             >
               {t({ en: "Read the story", ar: "اقرأ القصة" })} <ArrowRight size={16} />
             </Link>

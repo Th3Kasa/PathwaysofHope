@@ -21,19 +21,19 @@ const TRUST: { icon: LucideIcon; label: Dict<string> }[] = [
 export function DonateClient({ totals, imageOverrides, captionOverrides, goals }: Props) {
   const t = useT();
   return (
-    <div className="bg-[#e7e5e4] min-h-screen">
+    <div className="bg-muted min-h-screen">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 pt-24 sm:py-20 sm:pt-28">
         <div className="text-center mb-10 sm:mb-14">
-          <p className="text-[#6366f1] text-sm uppercase tracking-widest mb-3 sm:mb-4 font-medium">
+          <p className="text-primary text-sm uppercase tracking-widest mb-3 sm:mb-4 font-medium">
             {t({ en: "Give with confidence", ar: "تبرّع بثقة" })}
           </p>
           <h1
-            className="text-[2rem] sm:text-5xl font-light text-[#1e293b] mb-3 sm:mb-4"
+            className="text-[2rem] sm:text-5xl font-light text-foreground mb-3 sm:mb-4"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             {t({ en: "Choose where your gift goes.", ar: "اختر إلى أين يذهب تبرّعك." })}
           </h1>
-          <p className="text-[#6b7280] text-base sm:text-lg max-w-lg mx-auto">
+          <p className="text-muted-foreground text-base sm:text-lg max-w-lg mx-auto">
             {t({
               en: "Every dollar reaches the Kapoeta Children's Shelter. Pick a project below to give.",
               ar: "كل دولار يصل إلى ملجأ كاپويتا للأطفال. اختر مشروعًا أدناه للتبرّع.",
@@ -47,8 +47,8 @@ export function DonateClient({ totals, imageOverrides, captionOverrides, goals }
           {TRUST.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.label.en} className="flex items-center justify-center gap-2 text-sm text-[#6b7280]">
-                <Icon className="h-4 w-4 text-[#6366f1] flex-shrink-0" strokeWidth={2} />
+              <div key={item.label.en} className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Icon className="h-4 w-4 text-primary flex-shrink-0" strokeWidth={2} />
                 <span>{t(item.label)}</span>
               </div>
             );

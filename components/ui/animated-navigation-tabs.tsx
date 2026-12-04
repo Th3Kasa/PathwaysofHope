@@ -33,10 +33,10 @@ export function AnimatedNavigationTabs({ items, activeHref, scrolled }: Props) {
               className={cn(
                 "relative block px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-md",
                 isActive
-                  ? scrolled ? "text-[#6366f1]" : "text-white"
+                  ? scrolled ? "text-primary" : "text-primary-foreground"
                   : scrolled
-                  ? "text-[#374151] hover:text-[#6366f1]"
-                  : "text-white/80 hover:text-white"
+                  ? "text-accent-foreground hover:text-primary"
+                  : "text-primary-foreground/80 hover:text-primary-foreground"
               )}
               onMouseEnter={() => setHoverId(item.id)}
               onMouseLeave={() => setHoverId(null)}
@@ -49,7 +49,7 @@ export function AnimatedNavigationTabs({ items, activeHref, scrolled }: Props) {
                   layoutId="nav-hover-bg"
                   className={cn(
                     "absolute inset-0 rounded-md",
-                    scrolled ? "bg-[#6366f1]/8" : "bg-white/10"
+                    scrolled ? "bg-primary/8" : "bg-primary-foreground/10"
                   )}
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
@@ -60,7 +60,7 @@ export function AnimatedNavigationTabs({ items, activeHref, scrolled }: Props) {
             {isActive && (
               <motion.span
                 layoutId="nav-active-line"
-                className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#6366f1] rounded-full"
+                className="absolute bottom-0 left-3 right-3 h-0.5 bg-primary rounded-full"
                 transition={{ type: "spring", stiffness: 380, damping: 30 }}
               />
             )}

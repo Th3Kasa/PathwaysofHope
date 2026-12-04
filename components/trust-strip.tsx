@@ -47,10 +47,10 @@ const items: Item[] = [
 export function TrustStrip() {
   const t = useT();
   return (
-    <section className="bg-[#f5f5f4] border-y border-[#d6d3d1] py-10 sm:py-16 px-4">
+    <section className="bg-card border-y border-border py-10 sm:py-16 px-4">
       <div className="max-w-6xl mx-auto">
         <p
-          className="text-center text-[#6366f1] text-xs font-semibold uppercase tracking-widest mb-6 sm:mb-10"
+          className="text-center text-primary text-xs font-semibold uppercase tracking-widest mb-6 sm:mb-10"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           {t({ en: "Why trust us with your giving", ar: "لماذا تثق بنا في عطائك" })}
@@ -60,12 +60,12 @@ export function TrustStrip() {
             const Icon = item.icon;
             return (
               <div key={item.heading.en} className="flex flex-col items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#6366f1]/10 flex items-center justify-center flex-shrink-0">
-                  <Icon size={18} className="text-[#6366f1]" strokeWidth={1.75} />
+                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <Icon size={18} className="text-primary" strokeWidth={1.75} />
                 </div>
                 <div>
-                  <h3 className="text-[#1e293b] font-semibold text-sm mb-1">{t(item.heading)}</h3>
-                  <p className="text-[#6b7280] text-sm leading-relaxed">{t(item.body)}</p>
+                  <h3 className="text-foreground font-semibold text-sm mb-1">{t(item.heading)}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{t(item.body)}</p>
                 </div>
               </div>
             );

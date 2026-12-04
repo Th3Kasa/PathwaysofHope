@@ -29,14 +29,14 @@ export function Footer() {
   const t = useT();
   return (
     <motion.footer
-      className="bg-[#1e293b] text-[#C4AE9A] mt-auto relative"
+      className="bg-foreground text-gold-muted mt-auto relative"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       {/* Gold accent line */}
-      <div className="h-[2px] w-full bg-[#C9952A]" />
+      <div className="h-[2px] w-full bg-gold" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 mb-8 sm:mb-12">
@@ -51,20 +51,20 @@ export function Footer() {
                 className="object-contain opacity-90"
               />
               <span
-                className="text-white text-lg font-semibold"
+                className="text-gold-foreground text-lg font-semibold"
                 style={{ fontFamily: "var(--font-serif)" }}
               >
                 {t({ en: "Pathways of Hope", ar: "دروب الأمل" })}
               </span>
             </div>
-            <p className="text-sm leading-relaxed text-[#9A8578] mb-4">
+            <p className="text-sm leading-relaxed text-gold-muted mb-4">
               {t({
                 en: "A compassion-driven charity partnering with local leaders to bring safety, dignity, and a future to children in South Sudan.",
                 ar: "جمعية خيرية يحرّكها التعاطف، تشارك القادة المحليين لتوفير الأمان والكرامة ومستقبلٍ لأطفال جنوب السودان.",
               })}
             </p>
-            <p className="text-xs text-[#6B5A52]">Pathways of Hope Ltd · ABN 40 686 574 630</p>
-            <p className="text-xs text-[#6B5A52] mt-1">
+            <p className="text-xs text-footer-fg">Pathways of Hope Ltd · ABN 40 686 574 630</p>
+            <p className="text-xs text-footer-fg mt-1">
               {t({
                 en: "Registered with the ACNC · Public company limited by guarantee",
                 ar: "مسجّلة لدى ACNC · شركة عامة محدودة بالضمان",
@@ -82,7 +82,7 @@ export function Footer() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className="text-sm text-[#9A8578] hover:text-white transition-colors duration-200"
+                  className="text-sm text-gold-muted hover:text-gold-foreground transition-colors duration-200"
                 >
                   {t(l.label)}
                 </Link>
@@ -95,10 +95,10 @@ export function Footer() {
             <h3 className="text-white text-xs font-semibold uppercase tracking-widest mb-5">
               {t({ en: "Our Promise", ar: "وعدنا" })}
             </h3>
-            <ul className="flex flex-col gap-3 text-sm text-[#9A8578]">
+            <ul className="flex flex-col gap-3 text-sm text-gold-muted-dark">
               {PROMISES.map((item) => (
                 <li key={item.en} className="flex items-start gap-2">
-                  <span className="text-[#C9952A] mt-0.5 flex-shrink-0">✓</span>
+                  <span className="text-gold-foreground mt-0.5 flex-shrink-0">✓</span>
                   <span>{t(item)}</span>
                 </li>
               ))}
@@ -106,21 +106,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-[#2C1F18] pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6B5A52]">
+        <div className="border-t border-footer-border pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-footer-fg">
           <span>
             © {new Date().getFullYear()} {t({ en: "Pathways of Hope. All rights reserved.", ar: "دروب الأمل. جميع الحقوق محفوظة." })}
           </span>
           <div className="flex items-center gap-5">
-            <Link href="/faq" className="hover:text-[#C4AE9A] transition-colors duration-200">
+            <Link href="/faq" className="hover:text-gold-muted transition-colors duration-200">
               {t({ en: "FAQ", ar: "الأسئلة الشائعة" })}
             </Link>
-            <Link href="/privacy" className="hover:text-[#C4AE9A] transition-colors duration-200">
+            <Link href="/privacy" className="hover:text-gold-muted transition-colors duration-200">
               {t({ en: "Privacy Policy", ar: "سياسة الخصوصية" })}
             </Link>
-            <Link href="/terms" className="hover:text-[#C4AE9A] transition-colors duration-200">
+            <Link href="/terms" className="hover:text-gold-muted transition-colors duration-200">
               {t({ en: "Terms of Use", ar: "شروط الاستخدام" })}
             </Link>
-            <Link href="/donate" className="hover:text-[#C4AE9A] transition-colors duration-200">
+            <Link href="/donate" className="hover:text-gold-muted transition-colors duration-200">
               {t({ en: "Donate", ar: "تبرّع" })}
             </Link>
           </div>

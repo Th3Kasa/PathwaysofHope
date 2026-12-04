@@ -9,13 +9,9 @@ import { useLang, LANGS, type Lang } from "@/lib/i18n";
 export function LanguageToggle({ scrolled = false }: { scrolled?: boolean }) {
   const { lang, setLang } = useLang();
 
-  const trackBorder = scrolled ? "#d6d3d1" : "rgba(255,255,255,0.45)";
-  const idleText = scrolled ? "#6b7280" : "rgba(255,255,255,0.85)";
-
   return (
     <div
-      className="inline-flex items-center rounded-full p-0.5 border"
-      style={{ borderColor: trackBorder }}
+      className="inline-flex items-center rounded-full p-0.5 border border-border/60 dark:border-border/40"
       role="group"
       aria-label="Select language"
     >
@@ -27,11 +23,11 @@ export function LanguageToggle({ scrolled = false }: { scrolled?: boolean }) {
             onClick={() => setLang(l.code as Lang)}
             aria-pressed={active}
             lang={l.code}
-            className="px-2.5 py-1 text-xs font-semibold rounded-full transition-colors duration-200"
-            style={{
-              background: active ? "#6366f1" : "transparent",
-              color: active ? "#ffffff" : idleText,
-            }}
+            className={`px-2.5 py-1 text-xs font-semibold rounded-full transition-colors duration-200 ${
+              active
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground dark:hover:text-foreground"
+            }`}
             title={l.label}
           >
             {l.code === "ar" ? "ع" : "EN"}

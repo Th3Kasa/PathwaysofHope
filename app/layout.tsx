@@ -28,6 +28,13 @@ export const metadata: Metadata = {
   description:
     "A compassion-driven Australian charity partnering with local leaders to bring safety, education and a sustainable future to children in Kapoeta, South Sudan. 100% of donations support the children.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://pathwaysofhope.org.au"),
+  icons: [
+    { rel: "icon", url: "/favicon.ico" },
+    { rel: "icon", sizes: "16x16", url: "/favicon-16x16.png" },
+    { rel: "icon", sizes: "32x32", url: "/favicon-32x32.png" },
+    { rel: "apple-touch-icon", url: "/apple-touch-icon.png" },
+    { rel: "manifest", url: "/manifest.webmanifest" },
+  ],
   openGraph: {
     type: "website",
     siteName: "Pathways of Hope",

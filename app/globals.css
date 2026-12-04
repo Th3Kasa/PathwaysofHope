@@ -52,6 +52,15 @@
   --destructive-foreground: #ffffff;
   --sidebar-accent-foreground: #374151;
   --sidebar-primary-foreground: #ffffff;
+  --gold-500: #C9952A;
+  --gold-600: #B8860B;
+  --gold-foreground: #F0C84E;
+  --gold-mid: #E4B84A;
+  --gold-soft: #FBEDE4;
+  --gold-muted: #C4AE9A;
+  --gold-muted-dark: #9A8578;
+  --footer-fg: #6B5A52;
+  --footer-border: #2C1F18;
 }
 
 .dark {
@@ -124,6 +133,14 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-gold: var(--gold-500);
+  --color-gold-mid: var(--gold-mid);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-muted: var(--gold-muted);
+  --color-gold-muted-dark: var(--gold-muted-dark);
+  --color-footer-fg: var(--footer-fg);
+  --color-footer-border: var(--footer-border);
 
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);

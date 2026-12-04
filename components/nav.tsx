@@ -40,10 +40,10 @@ export function Nav() {
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
         background: scrolled
-          ? "rgba(253,250,246,0.96)"
-          : "linear-gradient(to bottom, rgba(28,20,16,0.55) 0%, transparent 100%)",
+          ? "color-mix(in srgb, var(--card) 96%, transparent)"
+          : "linear-gradient(to bottom, color-mix(in srgb, var(--muted-foreground) 55%, transparent) 0%, transparent 100%)",
         backdropFilter: scrolled ? "blur(14px)" : "none",
-        borderBottom: scrolled ? "1px solid #d6d3d1" : "1px solid transparent",
+        borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -63,7 +63,7 @@ export function Nav() {
               className="text-lg font-semibold tracking-tight transition-colors duration-300 drop-shadow-sm"
               style={{
                 fontFamily: "var(--font-serif)",
-                color: scrolled ? "#374151" : "#ffffff",
+                color: scrolled ? "var(--accent-foreground)" : "var(--primary-foreground)",
               }}
             >
               Pathways of Hope
@@ -79,7 +79,7 @@ export function Nav() {
             />
             <Link
               href="/donate"
-              className="ml-3 inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded-full bg-[#4f46e5] text-white hover:bg-[#4338ca] transition-colors duration-200 shadow-sm flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5] focus-visible:ring-offset-2"
+              className="ml-3 inline-flex items-center justify-center px-5 py-2 text-sm font-semibold rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200 shadow-sm flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {t(GIVE_NOW)}
             </Link>
@@ -92,8 +92,8 @@ export function Nav() {
           <div className="md:hidden flex items-center gap-2">
             <LanguageToggle scrolled={scrolled} />
             <button
-              className="-mr-2 inline-flex items-center justify-center w-11 h-11 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5]"
-              style={{ color: scrolled ? "#374151" : "#ffffff" }}
+              className="-mr-2 inline-flex items-center justify-center w-11 h-11 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              style={{ color: scrolled ? "var(--accent-foreground)" : "var(--primary-foreground)" }}
               onClick={() => setOpen(!open)}
               aria-label="Toggle navigation"
               aria-expanded={open}
@@ -113,7 +113,7 @@ export function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="md:hidden border-t border-[#d6d3d1] bg-[#e7e5e4]"
+            className="md:hidden border-t border-border bg-muted"
           >
             <nav className="flex flex-col px-4 py-4 gap-1">
               {NAV_LINKS.map((l) => {
@@ -125,8 +125,8 @@ export function Nav() {
                     href={l.href}
                     className={`py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
                       isActive
-                        ? "bg-[#6366f1]/10 text-[#6366f1]"
-                        : "text-[#374151] hover:text-[#6366f1] hover:bg-[#f5f5f4]"
+                        ? "bg-primary/10 text-primary"
+                        : "text-accent-foreground hover:text-primary hover:bg-card"
                     }`}
                     onClick={() => setOpen(false)}
                   >
@@ -136,7 +136,7 @@ export function Nav() {
               })}
               <Link
                 href="/donate"
-                className="mt-2 inline-flex items-center justify-center px-5 py-3 text-sm font-semibold rounded-full bg-[#4f46e5] text-white hover:bg-[#4338ca] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5] focus-visible:ring-offset-2"
+                className="mt-2 inline-flex items-center justify-center px-5 py-3 text-sm font-semibold rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 onClick={() => setOpen(false)}
               >
                 {t(GIVE_NOW)}

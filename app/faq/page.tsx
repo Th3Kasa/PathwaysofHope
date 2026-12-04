@@ -79,7 +79,7 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
               For card donations, a DGR tax-deductible invoice is emailed automatically by Stripe
               when your payment is confirmed. If you don&apos;t receive one within a few minutes,
               check your spam folder or{" "}
-              <a href="mailto:pathways_of_hope@outlook.com" className="text-[#6366f1] underline">
+              <a href="mailto:pathways_of_hope@outlook.com" className="text-primary underline">
                 email us
               </a>{" "}
               and we&apos;ll send it through. For bank transfers, email us and we&apos;ll issue your
@@ -174,7 +174,7 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
               system, an electric water pump, a chicken coop for eggs and income, the day-to-day running
               of the home, and child sponsorship. You can give to a specific project, or to wherever the
               need is greatest. See the{" "}
-              <Link href="/donate" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/donate" className="text-primary font-medium hover:underline">
                 donation page
               </Link>{" "}
               for each goal.
@@ -185,7 +185,7 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
               تذهب التبرّعات إلى مشاريع محدّدة بوضوح في ملجأ كاپويتا للأطفال — نظام طاقة شمسية، ومضخة مياه
               كهربائية، وحظيرة دجاج للبيض والدخل، والتشغيل اليومي للبيت، وكفالة الأطفال. ويمكنك التبرّع
               لمشروع بعينه، أو حيث تشتدّ الحاجة أكثر. اطّلع على{" "}
-              <Link href="/donate" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/donate" className="text-primary font-medium hover:underline">
                 صفحة التبرّع
               </Link>{" "}
               لكل هدف.
@@ -222,11 +222,11 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
           en: (
             <>
               We share milestones and news from Kapoeta on our{" "}
-              <Link href="/impact" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/impact" className="text-primary font-medium hover:underline">
                 Impact page
               </Link>
               , and you can follow the full story of the shelter on the{" "}
-              <Link href="/missions/kapoeta" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/missions/kapoeta" className="text-primary font-medium hover:underline">
                 Kapoeta mission page
               </Link>
               .
@@ -235,11 +235,11 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
           ar: (
             <>
               نشارك المحطّات والأخبار من كاپويتا على{" "}
-              <Link href="/impact" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/impact" className="text-primary font-medium hover:underline">
                 صفحة الأثر
               </Link>
               ، ويمكنك متابعة القصّة الكاملة للملجأ على{" "}
-              <Link href="/missions/kapoeta" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/missions/kapoeta" className="text-primary font-medium hover:underline">
                 صفحة مهمّة كاپويتا
               </Link>
               .
@@ -284,11 +284,11 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
               Pathways of Hope is an Australian charity governed by a volunteer Board, working in
               partnership with Hakim Peter — a native of Kapoeta who founded the shelter and leads
               the work on the ground. You can read more on our{" "}
-              <Link href="/about" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/about" className="text-primary font-medium hover:underline">
                 About
               </Link>{" "}
               and{" "}
-              <Link href="/governance" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/governance" className="text-primary font-medium hover:underline">
                 Governance
               </Link>{" "}
               pages.
@@ -298,11 +298,11 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
             <>
               دروب الأمل جمعية خيرية أسترالية يديرها مجلس من المتطوّعين، بالشراكة مع حكيم بيتر — وهو
               من أبناء كاپويتا، أسّس الملجأ ويقود العمل في الميدان. ويمكنك قراءة المزيد على صفحتَي{" "}
-              <Link href="/about" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/about" className="text-primary font-medium hover:underline">
                 من نحن
               </Link>{" "}
               و
-              <Link href="/governance" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/governance" className="text-primary font-medium hover:underline">
                 الحوكمة
               </Link>
               .
@@ -320,7 +320,7 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
             <>
               We publish what we&apos;ve raised, what we&apos;ve delivered, and real monthly operating
               statements on our{" "}
-              <Link href="/financials" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/financials" className="text-primary font-medium hover:underline">
                 Transparency page
               </Link>
               . We operate under formal safeguarding, compliance, conflict-of-interest and
@@ -330,7 +330,7 @@ const GROUPS: { heading: Dict<string>; items: QA[] }[] = [
           ar: (
             <>
               ننشر ما جمعناه، وما أنجزناه، وبيانات تشغيلية شهرية حقيقية على{" "}
-              <Link href="/financials" className="text-[#6366f1] font-medium hover:underline">
+              <Link href="/financials" className="text-primary font-medium hover:underline">
                 صفحة الشفافية
               </Link>
               . ونعمل وفق سياسات رسمية لحماية الطفل والامتثال وتعارض المصالح ومنع الاحتيال.
@@ -346,16 +346,16 @@ function FaqItem({ item }: { item: QA }) {
   const t = useT();
   const [open, setOpen] = useState(false);
   return (
-    <motion.div variants={fadeUp} className="bg-white rounded-2xl border border-[#d6d3d1] overflow-hidden">
+    <motion.div variants={fadeUp} className="bg-card rounded-2xl border border-border overflow-hidden">
       <button
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center justify-between gap-4 text-left px-6 py-5"
         aria-expanded={open}
       >
-        <span className="text-[#1e293b] font-medium text-base sm:text-lg" style={{ fontFamily: "var(--font-serif)" }}>
+        <span className="text-foreground font-medium text-base sm:text-lg" style={{ fontFamily: "var(--font-serif)" }}>
           {t(item.q)}
         </span>
-        <span className="w-8 h-8 rounded-full bg-[#6366f1]/10 flex items-center justify-center flex-shrink-0 text-[#6366f1]">
+        <span className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary">
           {open ? <Minus size={16} /> : <Plus size={16} />}
         </span>
       </button>
@@ -368,7 +368,7 @@ function FaqItem({ item }: { item: QA }) {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="px-6 pb-6 text-[#6b7280] text-sm sm:text-[0.95rem] leading-relaxed">{t(item.a)}</p>
+            <p className="px-6 pb-6 text-muted-foreground text-sm sm:text-[0.95rem] leading-relaxed">{t(item.a)}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -379,15 +379,15 @@ function FaqItem({ item }: { item: QA }) {
 export default function FaqPage() {
   const t = useT();
   return (
-    <div className="bg-[#e7e5e4]">
+    <div className="bg-muted">
       {/* Hero */}
-      <section className="py-28 px-4 pt-36 bg-[#f5f5f4]">
+      <section className="py-28 px-4 pt-36 bg-card">
         <div className="max-w-4xl mx-auto">
           <motion.p
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="text-[#6366f1] text-sm uppercase tracking-widest mb-4 font-medium"
+            className="text-primary text-sm uppercase tracking-widest mb-4 font-medium"
           >
             {t({ en: "Questions, answered", ar: "أسئلة وإجابات" })}
           </motion.p>
@@ -398,7 +398,7 @@ export default function FaqPage() {
               hidden: { opacity: 0, y: 24 },
               visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] } },
             }}
-            className="text-5xl sm:text-6xl font-light text-[#1e293b] mb-6 leading-tight"
+            className="text-5xl sm:text-6xl font-light text-foreground mb-6 leading-tight"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             {t({ en: "Frequently asked questions.", ar: "الأسئلة الشائعة." })}
@@ -407,7 +407,7 @@ export default function FaqPage() {
             initial="hidden"
             animate="visible"
             variants={{ hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.2 } } }}
-            className="text-[#374151] text-xl leading-relaxed max-w-2xl"
+            className="text-muted-foreground text-xl leading-relaxed max-w-2xl"
           >
             {t({
               en: "Everything you might want to know before you give — about your donation, where it goes, and how we keep your trust.",
@@ -427,7 +427,7 @@ export default function FaqPage() {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-60px" }}
                 variants={fadeUp}
-                className="text-[#C9952A] text-xs font-semibold uppercase tracking-widest mb-5"
+                className="text-gold text-xs font-semibold uppercase tracking-widest mb-5"
               >
                 {t(group.heading)}
               </motion.h2>
@@ -448,7 +448,7 @@ export default function FaqPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-4 text-center bg-[#f5f5f4]">
+      <section className="py-20 px-4 text-center bg-card">
         <motion.div
           className="max-w-xl mx-auto"
           initial="hidden"
@@ -458,17 +458,17 @@ export default function FaqPage() {
         >
           <motion.h2
             variants={fadeUp}
-            className="text-3xl font-light text-[#1e293b] mb-4"
+            className="text-3xl font-light text-foreground mb-4"
             style={{ fontFamily: "var(--font-serif)" }}
           >
             {t({ en: "Still have a question?", ar: "أمَا زال لديك سؤال؟" })}
           </motion.h2>
-          <motion.p variants={fadeUp} className="text-[#6b7280] mb-8">
+          <motion.p variants={fadeUp} className="text-muted-foreground mb-8">
             {t({
               en: (
                 <>
                   Email us at{" "}
-                  <a href="mailto:pathways_of_hope@outlook.com" className="text-[#6366f1] font-medium hover:underline">
+                  <a href="mailto:pathways_of_hope@outlook.com" className="text-primary font-medium hover:underline">
                     pathways_of_hope@outlook.com
                   </a>{" "}
                   — we&apos;d love to hear from you.
@@ -477,7 +477,7 @@ export default function FaqPage() {
               ar: (
                 <>
                   راسلنا على{" "}
-                  <a href="mailto:pathways_of_hope@outlook.com" className="text-[#6366f1] font-medium hover:underline">
+                  <a href="mailto:pathways_of_hope@outlook.com" className="text-primary font-medium hover:underline">
                     pathways_of_hope@outlook.com
                   </a>{" "}
                   — يسعدنا أن نسمع منك.

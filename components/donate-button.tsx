@@ -30,16 +30,16 @@ export function DonateButton({
   };
 
   const variantClasses = {
-    primary: "bg-[#4f46e5] text-white hover:bg-[#4338ca] shadow-sm",
-    outline: "border-2 border-[#4f46e5] text-[#4f46e5] hover:bg-[#4f46e5] hover:text-white",
-    ghost: "text-[#4f46e5] hover:bg-[#d6d3d1]",
+    primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
+    outline: "border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground",
+    ghost: "text-primary hover:bg-muted",
   };
 
   return (
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center font-semibold rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5] focus-visible:ring-offset-2",
+        "inline-flex items-center justify-center font-semibold rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
         sizeClasses[size],
         variantClasses[variant],
         className
