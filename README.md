@@ -1,13 +1,16 @@
 # Pathways of Hope — Fundraising Website
 
-Production Next.js 14 fundraising site for the Kapoeta Children's Shelter, South Sudan.
+Production Next.js 16 fundraising site for the Kapoeta Children's Shelter, South Sudan.
 
 ## Stack
 
-- Next.js 14 (App Router) + TypeScript + Tailwind CSS + shadcn/ui
+- Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + shadcn/ui
 - Stripe Checkout (one-off + monthly subscriptions)
+- Neon Postgres with Better Auth for the admin portal
+- Resend for email, Vercel Blob for photos
 - Vercel deployment
-- No database — Stripe is the source of truth for donation totals
+
+For the working layout of this repo (for humans and agents), see `AGENTS.md`.
 
 ## Pages
 
@@ -96,7 +99,7 @@ Switch to `sk_live_` / `pk_live_` for production.
 
 Fallback values from env vars are added as a base offset (for cash donations, pre-Stripe gifts, etc.). Set them to `0` once you've entered all historical donations into Stripe.
 
-The Kapoeta mission page (`/missions/kapoeta`) fetches these totals server-side with 60s revalidation and passes them to `GoalMeter` components. If the fetch fails, `GoalMeter` falls back to values in `lib/goals.ts`.
+The Kapoeta mission page (`/missions/kapoeta`) fetches these totals server-side with 60s revalidation and passes them to `GoalMeter` components. If the fetch fails, `GoalMeter` falls back to values in `src/lib/goals.ts`.
 
 ## Deploy to Vercel
 
@@ -121,7 +124,7 @@ Vercel auto-deploys on push to main.
 ## Project Structure
 
 ```
-app/
+src/app/
   page.tsx              — Home
   missions/
     page.tsx            — Missions list
@@ -136,7 +139,7 @@ app/
   globals.css
   layout.tsx
 
-components/
+src/components/
   nav.tsx               — Sticky header navigation
   footer.tsx            — Site footer
   goal-meter.tsx        — Animated fundraising progress bar
@@ -146,7 +149,7 @@ components/
   trust-strip.tsx       — "Why trust us" section
   ui/                   — shadcn/ui components
 
-lib/
+src/lib/
   utils.ts              — cn(), formatAUD helpers
   goals.ts              — Goal definitions and fallback values
 
