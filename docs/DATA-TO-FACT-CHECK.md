@@ -27,9 +27,9 @@
 ---
 
 Every number, figure and factual claim currently shown on the site, grouped by
-page, with where it appears and how it lines up with `KAPOETA-FACTS.md` (your
+page, with where it appears and how it lines up with `_shared/facts/kapoeta-facts.md` (your
 source-of-truth extract). Tick or correct each row; tell me the corrections and
-I'll update the site (and `KAPOETA-FACTS.md`) in one pass.
+I'll update the site (and `_shared/facts/kapoeta-facts.md`) in one pass.
 
 Legend: ✅ = matches the source doc · ⚠️ = differs from / not found in the source
 doc (you confirmed on 2 Jun 2026 that the higher figures are real — listed here so
@@ -37,7 +37,7 @@ you can still verify the exact numbers) · ℹ️ = newer info not in the source
 
 ---
 
-## Home page (`app/page.tsx`)
+## Home page (`src/app/page.tsx`)
 
 | Claim shown | Value | Source-doc check |
 |---|---|---|
@@ -47,7 +47,7 @@ you can still verify the exact numbers) · ℹ️ = newer info not in the source
 | Children in education today | **44** | ✅ 18 preschool + 26 in local school = 44 |
 | Pull-quote: "tattered clothes, eating from trash bins… thriving centre of hope" | — | ✅ Vision doc wording |
 
-## Kapoeta mission page (`app/missions/kapoeta/kapoeta-client.tsx`)
+## Kapoeta mission page (`src/app/missions/kapoeta/kapoeta-client.tsx`)
 
 | Claim shown | Value | Source-doc check |
 |---|---|---|
@@ -65,7 +65,7 @@ you can still verify the exact numbers) · ℹ️ = newer info not in the source
 | Container | **40-foot**, Sydney → Mombasa → Kapoeta | ✅ Triple L letter |
 | On-the-ground contacts | stmarknubianfoundation@gmail.com · Mamdouh Mansour 0402 747 292 · Philip Hanna 0411 401 217 | ⚠️ source lists Mamdouh's phone as 0466 967 154 and 0402 747 292 as Adel Mansour's — confirm the number↔name mapping |
 
-## Donation goals (`lib/goals.ts`, shown on `/donate`, `/financials`, Kapoeta)
+## Donation goals (`src/lib/goals.ts`, shown on `/donate`, `/financials`, Kapoeta)
 
 | Goal | Target | Notes / source-doc check |
 |---|---|---|
@@ -76,7 +76,7 @@ you can still verify the exact numbers) · ℹ️ = newer info not in the source
 | Sponsor a Child | **A$600 / child / year**, goal **A$36,000** (= 60 children) | ⚠️ ties to the "60 waiting" figure above |
 | **2026 goals total** | **A$112,500** | sum of the above |
 
-## "Already delivered" (`lib/goals.ts` → shown on `/financials`)
+## "Already delivered" (`src/lib/goals.ts` → shown on `/financials`)
 
 | Item | Value | Source-doc check |
 |---|---|---|
@@ -91,7 +91,7 @@ you can still verify the exact numbers) · ℹ️ = newer info not in the source
 | Fencing the land | A$1,800 | ✅ fencing done (Final Report); cost not stated |
 | **Delivered total** | **A$112,800** | ⚠️ source Final Report table totals ~A$75,675 — you confirmed higher is real; please verify line items |
 
-## Monthly operating statements (`app/financials/page.tsx`)
+## Monthly operating statements (`src/app/financials/page.tsx`)
 
 | Month | Total | Line items |
 |---|---|---|
@@ -100,7 +100,7 @@ you can still verify the exact numbers) · ℹ️ = newer info not in the source
 
 > Note: the July 2025 line items sum to A$4,160 ✅. The March 2026 line items sum to A$7,560 ✅. Please confirm these are the real statements you provided.
 
-## Governance / legal (`app/governance/page.tsx`, footer, trust strip)
+## Governance / legal (`src/app/governance/page.tsx`, footer, trust strip)
 
 | Field | Value | Source-doc check |
 |---|---|---|
@@ -115,7 +115,7 @@ you can still verify the exact numbers) · ℹ️ = newer info not in the source
 | Policies adopted | Board, **30 November 2025** | ℹ️ confirmed |
 | Charitable objects (7 listed) | education, healthcare, food, orphanage running, training for refugees in Egypt, basic needs, relocation | ℹ️ from Constitution — confirm wording |
 
-## About page (`app/about/page.tsx`)
+## About page (`src/app/about/page.tsx`)
 
 | Field | Value | Note |
 |---|---|---|
@@ -126,4 +126,4 @@ you can still verify the exact numbers) · ℹ️ = newer info not in the source
 ### How to use this
 Reply with corrections in any form — e.g. "children in care = 68", "delivered total
 is right", "sponsor goal = 45 children". I'll update the website **and** record your
-confirmation in `KAPOETA-FACTS.md` so nothing is ever flagged as unverified again.
+confirmation in `_shared/facts/kapoeta-facts.md` so nothing is ever flagged as unverified again.

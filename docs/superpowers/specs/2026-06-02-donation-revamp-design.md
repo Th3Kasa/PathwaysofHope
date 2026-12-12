@@ -9,7 +9,7 @@
 2. Replace the single flat donate form with a **three-stage flow**: hub → (bundle breakdown) → structured item page.
 3. Make "Donate now" buttons land directly in the giving flow.
 4. Add Stripe fee opt-in, recurring-frequency notice, sponsor-a-child quantity selector, item/amount-aware fun facts, and a bank-transfer panel on every donation screen.
-5. Audit all site copy against `KAPOETA-FACTS.md` and fix unverified/broken claims and assets.
+5. Audit all site copy against `_shared/facts/kapoeta-facts.md` and fix unverified/broken claims and assets.
 
 ## 2. Donation data model (`lib/goals.ts` rewrite)
 
@@ -84,7 +84,7 @@ Bread oven 6,000 · 6 cows + bull 5,000 · Tricycle 3,000 · Two-room renovation
 
 - Keep "registered Australian charity (ACNC)" + "tax-deductible" — **user confirmed ACNC + DGR**.
 - Fix broken images: checkout `/images/kapoeta/logo.jpg` → `/logo.png`; kapoeta `/images/kapoeta/classroom-1.jpg` → real `field/` photo.
-- Reconcile child counts/figures with `KAPOETA-FACTS.md` (45 in care, 44 in education, ~A$85k opening campaign). Remove any lingering unverified figures.
+- Reconcile child counts/figures with `_shared/facts/kapoeta-facts.md` (45 in care, 44 in education, ~A$85k opening campaign). Remove any lingering unverified figures.
 - Bank details across site updated to PATHWAYS OF HOPE LTD / 062-217 / 1102 4438.
 
 ## 6. Out of scope
